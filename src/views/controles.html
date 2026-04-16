@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Controles</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+
+        <ul class="menu">
+        <li><a href="/dashboard" class="menu-item">🏠 Dashboard</a></li>
+        <li><a href="/empresas" class="menu-item">🏢 Empresas</a></li>
+        <li><a href="/controles" class="menu-item">🛠️ Controles</a></li>
+        <li><a href="/evaluacion-controles" class="menu-item">📊 Evaluación</a></li>
+        <li><a href="/evidencias" class="menu-item">📁 Evidencias</a></li>
+        <li><a href="/reportes" class="menu-item">📄 Reportes</a></li>
+        <li><a href="/capacitacion" class="menu-item active">🎓 Capacitación</a></li>
+        <li><a href="/configuracion" class="menu-item active">⚙️ Configuración</a></li>
+        
+
+        <li><a href="#" class="menu-item logout">🚪 Salir</a></li>
+    </ul>
+    </aside>
+
+    <main class="main">
+
+        <h2>Controles ISO 27001</h2>
+
+        <!-- BOTÓN -->
+        <button class="create-report" onclick="irARegistro()">
+            ➕ Agregar Control
+        </button>
+
+        <br><br>
+
+        <div class="card">
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre del control</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+
+                <!-- IMPORTANTE -->
+                <tbody id="tabla-controles">
+                    <!-- Datos cargados desde JS -->
+                </tbody>
+
+            </table>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/script.js"></script>
+
+</body>
+</html>

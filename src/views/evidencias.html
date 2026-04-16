@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evidencias</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+
+        <ul class="menu">
+            <li><a href="/dashboard" class="menu-item">🏠 Dashboard</a></li>
+            <li><a href="/empresas" class="menu-item">🏢 Empresas</a></li>
+            <li><a href="/controles" class="menu-item">🛠️ Controles</a></li>
+            <li><a href="/evaluacion-controles" class="menu-item">📋 Evaluación</a></li>
+            <li><a href="/evidencias" class="menu-item active">📁 Evidencias</a></li>
+            <li><a href="/reportes" class="menu-item">📄 Reportes</a></li>
+            <li><a href="/capacitacion" class="menu-item active">🎓 Capacitación</a></li>
+            <li><a href="/configuracion" class="menu-item active">⚙️ Configuración</a></li>
+
+            
+
+            <li><a href="#" class="menu-item logout">🚪 Salir</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <h2>Registro de Evidencias</h2>
+
+        <!-- FORMULARIO -->
+        <div class="card">
+            <!-- ⚠️ IMPORTANTE -->
+            <form id="formEvidencia" enctype="multipart/form-data">
+
+                <input 
+                    type="number" 
+                    name="id_evaluacion" 
+                    placeholder="ID Evaluación" 
+                    required
+                >
+
+                <!-- 🔥 CAMBIO CLAVE -->
+                <input 
+                    type="file" 
+                    name="archivo" 
+                    required
+                >
+
+                <button type="submit" class="btn-primary">
+                    Subir Evidencia
+                </button>
+
+            </form>
+        </div>
+
+        <br>
+
+        <!-- TABLA -->
+        <div class="card">
+
+            <h3>Evidencias registradas</h3>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID Evidencia</th>
+                        <th>ID Evaluación</th>
+                        <th>Nombre</th>
+                        <th>Archivo</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabla-evidencias">
+                    <!-- dinámico -->
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="/js/script.js"></script>
+<script src="/js/evidencia_front.js"></script>
+
+</body>
+</html>
