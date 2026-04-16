@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evaluación</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENÚ LATERAL (IGUAL QUE LAS OTRAS PÁGINAS) -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+
+        <ul class="menu">
+        <li><a href="/dashboard" class="menu-item">🏠 Dashboard</a></li>
+        <li><a href="/empresas" class="menu-item">🏢 Empresas</a></li>
+        <li><a href="/controles" class="menu-item">🛠️ Controles</a></li>
+        <li><a href="/evaluacion-controles" class="menu-item">📊 Evaluación</a></li>
+        <li><a href="/evidencias" class="menu-item">📁 Evidencias</a></li>
+        <li><a href="/reportes" class="menu-item">📄 Reportes</a></li>
+        <li><a href="/capacitacion" class="menu-item active">🎓 Capacitación</a></li>
+        <li><a href="/configuracion" class="menu-item active">⚙️ Configuración</a></li>
+
+        
+
+        <li><a href="#" class="menu-item logout">🚪 Salir</a></li>
+    </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <h2>Registrar Evaluación de Control</h2>
+
+        <form id="formEvaluacion" class="card">
+
+            <input type="number" name="id_empresa" placeholder="ID Empresa" required>
+
+            <input type="number" name="id_control" placeholder="ID Control" required>
+
+            <select name="estado" required>
+                <option value="">Estado</option>
+                <option value="Implementado">Implementado</option>
+                <option value="En proceso">En proceso</option>
+                <option value="No implementado">No implementado</option>
+            </select>
+
+            <input type="text" name="responsable" placeholder="Responsable" required>
+
+            <input type="date" name="fecha_revision" required>
+
+            <textarea name="observaciones" placeholder="Observaciones"></textarea>
+
+            <button type="submit">Guardar Evaluación</button>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="/js/evaluaciones.js"></script>
+
+</body>
+</html>

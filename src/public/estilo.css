@@ -1,0 +1,387 @@
+body{
+    margin:0;
+    font-family: Arial;
+    background:#f4f6f9;
+}
+
+.container{
+    display:flex;
+}
+
+/* SIDEBAR */
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+/* Logo */
+.logo {
+    margin-bottom: 30px;
+}
+
+/* Menú */
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    margin-bottom: 10px;
+}
+
+/* Links */
+.menu-item {
+    display: block;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #cbd5e1;
+    transition: 0.3s;
+}
+
+/* Hover */
+.menu-item:hover {
+    background: #334155;
+    color: white;
+}
+
+/* Activo */
+.menu-item.active {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Sección reportes */
+.menu-section {
+    margin-top: 20px;
+}
+
+.menu-section label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+.menu-section select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+}
+
+/* Botón */
+.btn-primary {
+    width: 100%;
+    padding: 10px;
+    background: #3b82f6;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #2563eb;
+}
+
+/* Logout */
+.logout {
+    color: #f87171;
+}
+.logout:hover {
+    background: #7f1d1d;
+}
+
+
+
+/* MAIN */
+
+.main{
+    flex:1;
+    padding:40px;
+}
+
+/* CARDS */
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.card{
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 50%;           
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin:0;
+    font-size:16px;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* CHART */
+
+.chart{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    width:600px;
+}
+
+/* REPORT BUTTON */
+
+.create-report{
+    margin-top:30px;
+    padding:12px 25px;
+    font-size:16px;
+    background:#27ae60;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+
+.sidebar label {
+    font-size: 13px;
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.sidebar select {
+    width: 100%;
+    padding: 6px;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+}
+
+.create-report:hover{
+    background:#1e8449;
+}
+
+body.login-page{
+    background: linear-gradient(135deg,#4f46e5,#3b82f6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-form{
+    background:white;
+    padding:40px;
+    border-radius:12px;
+    width:350px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-form h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.login-form input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:0.2s;
+}
+
+.login-form input:focus{
+    outline:none;
+    border-color:#3b82f6;
+    box-shadow:0 0 5px rgba(59,130,246,0.5);
+}
+
+.login-form button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.login-form button:hover{
+    background:#2563eb;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    text-align: left;
+    padding: 12px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.table td {
+    padding: 12px;
+    border-top: 1px solid #e5e7eb;
+    vertical-align: middle; /* 👈 clave */
+}
+
+/* Evita que el texto se parta raro */
+.table td, .table th {
+    white-space: normal; /* permite salto de línea */
+    word-wrap: break-word;
+}
+
+/* Acciones */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Botones */
+.btn-view {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-edit {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Encabezado */
+.table th {
+    text-align: left;
+    padding: 14px 16px;
+    color: #64748b;
+    font-size: 14px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+/* Celdas */
+.table td {
+    padding: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+}
+
+/* Hover elegante */
+.table tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* Control de ancho por columnas */
+.table th:nth-child(1),
+.table td:nth-child(1) {
+    width: 80px;
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+    width: 200px;
+}
+
+.table th:nth-child(3),
+.table td:nth-child(3) {
+    width: 300px;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4) {
+    width: 150px;
+}
+
+.table th:nth-child(5),
+.table td:nth-child(5) {
+    width: 150px;
+}
+.progress-bar {
+    width: 100%;
+    background: #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 20px;
+}
+
+.progress {
+    height: 100%;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    line-height: 20px;
+    border-radius: 8px;
+}
+
+.table input {
+    padding: 4px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.table button {
+    padding: 5px 10px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.table button:hover {
+    background: #2563eb;
+}
+
+.dashboard-grid {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* Gráfica */
+.chart {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Tabla */
+.card {
+    flex: 2;
+}

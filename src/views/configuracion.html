@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Configuración</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+
+        <ul class="menu">
+            <li><a href="/dashboard" class="menu-item">🏠 Dashboard</a></li>
+            <li><a href="/empresas" class="menu-item">🏢 Empresas</a></li>
+            <li><a href="/controles" class="menu-item">🛠️ Controles</a></li>
+            <li><a href="/evaluacion-controles" class="menu-item">📊 Evaluación</a></li>
+            <li><a href="/evidencias" class="menu-item">📁 Evidencias</a></li>
+            <li><a href="/reportes" class="menu-item">📄 Reportes</a></li>
+            <li><a href="/capacitacion" class="menu-item active">🎓 Capacitación</a></li>
+            <li><a href="/configuracion" class="menu-item active">⚙️ Configuración</a></li>
+
+            
+
+            <li><a href="#" class="menu-item logout">🚪 Salir</a></li>
+        </ul>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="main">
+
+        <h1>Configuración</h1>
+
+        <!-- DATOS USUARIO -->
+        <div class="card">
+            <h3>👤 Datos del usuario</h3>
+
+            <form id="formUsuario">
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+
+                <button type="submit" class="btn-primary">
+                    Guardar cambios
+                </button>
+            </form>
+        </div>
+
+        <!-- EMPRESA -->
+        <div class="card">
+            <h3>🏢 Datos de la empresa</h3>
+
+            <form id="formEmpresa">
+                <input type="text" name="empresa" placeholder="Nombre de la empresa">
+                <input type="text" name="sector" placeholder="Sector">
+
+                <button type="submit" class="btn-primary">
+                    Guardar empresa
+                </button>
+            </form>
+        </div>
+
+        <!-- CONTRASEÑA -->
+        <div class="card">
+            <h3>🔒 Cambiar contraseña</h3>
+
+            <form id="formPassword">
+                <input type="password" name="actual" placeholder="Contraseña actual" required>
+                <input type="password" name="nueva" placeholder="Nueva contraseña" required>
+                <input type="password" name="confirmar" placeholder="Confirmar contraseña" required>
+
+                <button type="submit" class="btn-primary">
+                    Cambiar contraseña
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+</div>
+
+<script src="../public/js/script.js"></script>
+
+</body>
+</html>

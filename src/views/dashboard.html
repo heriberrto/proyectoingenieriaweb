@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard</title>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+        <h2>Dashboard</h2>
+
+        <ul class="menu">
+        <li><a href="/dashboard" class="menu-item">🏠 Dashboard</a></li>
+            <li><a href="/empresas" class="menu-item">🏢 Empresas</a></li>
+            <li><a href="/controles" class="menu-item">🛠️ Controles</a></li>
+            <li><a href="/evaluacion-controles" class="menu-item">📊 Evaluación</a></li>
+            <li><a href="/evidencias" class="menu-item">📁 Evidencias</a></li>
+            <li><a href="/reportes" class="menu-item">📄 Reportes</a></li>
+            <li><a href="/capacitacion" class="menu-item active">🎓 Capacitación</a></li>
+            <li><a href="/configuracion" class="menu-item active">⚙️ Configuración</a></li>
+        
+
+        <li><a href="#" class="menu-item logout">🚪 Salir</a></li>
+    </ul>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+        <h1>Panel de Control</h1>
+
+        <div class="cards">
+
+        <div class="card">
+            <h3>Total de controles</h3>
+            <p id="totalControles">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Implementados</h3>
+            <p id="implementados">0</p>
+        </div>
+
+        <div class="card">
+            <h3>En proceso</h3>
+            <p id="enProceso">0</p>
+        </div>
+
+        <div class="card">
+            <h3>No implementados</h3>
+            <p id="noImplementados">0</p>
+        </div>
+
+    </div>
+
+        <!-- GRÁFICA -->
+        <div class="dashboard-grid">
+
+    <!-- GRÁFICA -->
+    <div class="chart">
+        <h3>Gráfica de cumplimiento</h3>
+        <canvas id="grafica"></canvas>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+        <h3>Estado de Controles</h3>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Control</th>
+                    <th>Descripción</th>
+                    <th>Progreso</th>
+                    <th>Actualizar</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-controles"></tbody>
+        </table>
+    </div>
+
+
+        <!--<div class="report-selection">
+            <label for="reportes">Seleccione un reporte</label>
+                <select name="reportes" id="reportes">
+                    <option value="reporte 1">Reporte de implementacion inicial</option>
+                    <option value="reporte 2">Prueba de implementacion de controles A5</option>
+                    <option value="reporte 3">Prueba de controles A10</option>
+                </select>
+        </div>-->
+
+        <!-- BOTÓN DE REPORTE -->
+        <!--<div class="report-section">
+            <button class="create-report" onclick="crearReporte()">
+                Generar Reporte
+            </button>
+        </div>-->
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/script.js"></script>
+
+</body>
+</html>
