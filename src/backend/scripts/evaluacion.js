@@ -3,7 +3,6 @@ import db from "../config/basededatos.js";
 
 const router = express.Router();
 
-console.log("ARCHIVO evaluacion.js CARGADO");
 
 router.post("/registro-evaluacion", (req,res)=>{
     try{
