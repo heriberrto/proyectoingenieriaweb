@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
+<<<<<<< HEAD
     "dotenv": "^17.4.2",
+=======
+>>>>>>> 3663afeb264a9c8c1d6bca7dc23a543e64d5d348
     "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "express-session": "^1.19.0",
