@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 
 const router = express.Router();
 
@@ -7,7 +7,7 @@ const router = express.Router();
 router.post("/registro-capacitacion", (req, res) => {
     const { titulo, descripcion, fecha, responsable } = req.body;
 
-    connection.query(
+    db.query(
         "INSERT INTO capacitaciones (titulo, descripcion, fecha, responsable) VALUES (?,?,?,?)",
         [titulo, descripcion, fecha, responsable],
         (err) => {
@@ -19,7 +19,7 @@ router.post("/registro-capacitacion", (req, res) => {
 
 // LISTAR
 router.get("/lista-capacitaciones", (req, res) => {
-    connection.query(
+    db.query(
         "SELECT * FROM capacitaciones ORDER BY fecha DESC",
         (err, result) => {
             if (err) return res.status(500).send(err);

@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 
 const router = express.Router();
 
@@ -21,7 +21,7 @@ router.post("/registro-evaluacion", (req,res)=>{
         }
     const obs = observaciones || "";
     const estadoLimpio = estado.trim();
-    connection.query(
+    db.query(
         "INSERT INTO evaluacion_control (id_empresa, id_control, estado, responsable, fecha_revision, observaciones) VALUES (?,?,?,?,?,?)",
         [id_empresa,id_control,estado,responsable,fecha_revision,obs],
         (err,result)=>{
@@ -47,7 +47,7 @@ router.post("/registro-evaluacion", (req,res)=>{
 })
 
 router.get("/api/evaluaciones", (req, res) => {
-    connection.query(
+    db.query(
         `SELECT
             c.id_control, 
             c.codigo_control,
@@ -72,7 +72,7 @@ router.get("/api/evaluaciones", (req, res) => {
 });
 
 router.get("/api/resumen", (req, res) => {
-    connection.query(`
+    db.query(`
         SELECT 
             COUNT(*) AS total,
             SUM(CASE WHEN porcentaje = 100 THEN 1 ELSE 0 END) AS implementados,

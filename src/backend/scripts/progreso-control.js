@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -26,7 +26,7 @@ router.put("/actualizar-progreso/:id", (req, res) => {
         return res.status(400).send("Porcentaje inválido (0 - 100)");
     }
 
-    connection.query(
+    db.query(
         "UPDATE evaluacion_control SET porcentaje = ?, estado = ? WHERE id_control = ?",
         [porcentaje, estado, id],
         (err, resultado) => {

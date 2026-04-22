@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 
 const router = express.Router();
 
@@ -14,7 +14,7 @@ router.post("/registrar-empresas", (req,res)=>{
 
 // 📋 LISTAR EMPRESAS
 router.get("/lista-empresas", (req, res) => {
-    connection.query(
+    db.query(
         "SELECT * FROM empresa",
         (err, resultados) => {
             if (err) {

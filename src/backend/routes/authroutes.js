@@ -2,7 +2,7 @@ import express from "express";
 import bcrypt from "bcrypt";
 import path from "path";
 import { fileURLToPath } from "url";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 
 const router = express.Router();
 
@@ -27,7 +27,7 @@ router.post("/registro",async(req,res)=>{
             return res.send("todos los campos son obligatorios")
         }
 
-        connection.query(
+        db.query(
             "SELECT * FROM usuarios WHERE correo = ?",
             [email],
             async(err,results) =>{
@@ -41,7 +41,7 @@ router.post("/registro",async(req,res)=>{
 
                 const passwordHash = await bcrypt.hash(password,10);
 
-                connection.query(
+                db.query(
                     "INSERT INTO usuarios (nombre,apellido,correo,password,rol) VALUES(?,?,?,?,?)",
                     [nombre,apellido,email,passwordHash,role],
                     (err, resultUsuario)=>{
@@ -52,7 +52,7 @@ router.post("/registro",async(req,res)=>{
 
                         const idUsuario = resultUsuario.insertId;
 
-                        connection.query(
+                        db.query(
                             "INSERT INTO empresa (nombre_empresa, descripcion) VALUES(?,?)",
                             [empresa,descripcion],
                             (err,resultEmpresa)=>{
@@ -63,7 +63,7 @@ router.post("/registro",async(req,res)=>{
 
                                 const idEmpresa = resultEmpresa.insertId;
 
-                                connection.query(
+                                db.query(
                                     "INSERT INTO usuario_empresa (id_usuario, id_empresa) VALUES (?,?)",
                                     [idUsuario,idEmpresa],
                                     (err)=>{
@@ -93,7 +93,7 @@ router.post("/login", async(req,res)=>{
         return res.send("Correo y contraseña son obligatorios");
     }
 
-    connection.query(
+    db.query(
         "SELECT * FROM usuarios WHERE correo = ?",
         [email],
         async(err,results)=>{

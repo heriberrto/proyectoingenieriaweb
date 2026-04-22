@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 import Exceljs from "exceljs";
 
 const router = express.Router();
@@ -44,7 +44,7 @@ router.get("/api/reportes", (req, res) => {
     // ✅ GROUP BY al final
     query += " GROUP BY c.id_control";
 
-    connection.query(query, params, async (err, resultados) => {
+    db.query(query, params, async (err, resultados) => {
 
         if (err) {
             console.error(err);

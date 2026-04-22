@@ -1,5 +1,5 @@
 import express from "express";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 import multer from "multer";
 
 const router = express.Router();
@@ -37,7 +37,7 @@ router.post("/registro-evidencia", upload.single("archivo"), (req, res) => {
         const ruta_archivo = "/uploads/" + req.file.filename;
 
         // 💾 GUARDAR EN BD
-        connection.query(
+        db.query(
             "INSERT INTO evidencias (id_evaluacion, nombre_archivo, ruta_archivo, fecha_subida) VALUES (?,?,?,NOW())",
             [id_evaluacion, nombre_archivo, ruta_archivo],
             (err, resultado) => {
@@ -71,7 +71,7 @@ router.post("/registro-evidencia", upload.single("archivo"), (req, res) => {
 // 📋 LISTAR EVIDENCIAS
 // ===============================
 router.get("/lista-evidencias", (req, res) => {
-    connection.query(
+    db.query(
         "SELECT * FROM evidencias ORDER BY fecha_subida DESC",
         (err, resultados) => {
 

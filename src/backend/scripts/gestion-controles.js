@@ -1,7 +1,7 @@
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-import connection from "../config/basededatos.js";
+import db from "../config/basededatos.js";
 
 const router = express.Router();
 
@@ -20,7 +20,7 @@ router.post("/registro-controles",(req,res)=>{
             return res.send("todos los campos son obligatorios");
         }
 
-        connection.query(
+        db.query(
             "INSERT INTO controles_iso (codigo_control,nombre_control,descripcion) VALUES (?,?,?)",
             [codigo_control,nombre_control,descripcion_control],
             (err, resultRegistroControl)=>{
@@ -44,7 +44,7 @@ router.post("/registro-controles",(req,res)=>{
 });
 
 router.get("/lista-controles", (req, res) => {
-    connection.query(
+    db.query(
         "SELECT * FROM controles_iso",
         (err, resultados) => {
             if (err) {

@@ -1,4 +1,5 @@
 import express from "express";
+import dotenv from "dotenv";
 import path from "path";
 import { fileURLToPath } from "url";
 import session from "express-session"
@@ -11,6 +12,7 @@ import evaluacionRoutes from "./src/backend/scripts/evaluacion.js";
 import progresoControles from "./src/backend/scripts/progreso-control.js";
 import capacitacionRoutes from "./src/backend/scripts/capacitacion.js";
 
+dotenv.config();
 
 const app = express();
 
@@ -62,64 +64,64 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "src/views/login.html"));
 });
 
-app.get("/dashboard", verificarRol("admin", "auditor", "implementador", "capacitador"), (req, res) => {
+app.get("/dashboard", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/dashboard.html"));
 });
 
-app.get("/empresas", verificarRol("admin", "auditor", "implementador", "capacitador"), (req, res) => {
+app.get("/empresas", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/empresas.html"));
 });
 
-app.get("/controles", verificarRol("admin", "auditor", "implementador", "capacitador"), (req, res) => {
+app.get("/controles", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/controles.html"));
 });
 
-app.get("/registro", verificarRol("admin", "auditor", "implementador", "capacitador"), (req,res) =>{
+app.get("/registro", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req,res) =>{
   res.sendFile(path.join(__dirname,"src/views/registro.html"))
 });
 
-app.get("/registro-controles", verificarRol("admin", "auditor", "implementador", "capacitador"),(req,res) =>{
+app.get("/registro-controles", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"),(req,res) =>{
   res.sendFile(path.join(__dirname,"src/views/creacioncontroles.html"))
 });
 
-app.get("/evaluacion-controles", verificarRol("admin", "auditor", "implementador", "capacitador"),(req, res) => {
+app.get("/evaluacion-controles", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"),(req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/evaluacion-controles.html"));
 });
 
-app.get("/evidencias", verificarRol("admin", "auditor", "implementador", "capacitador"), (req, res) => {
+app.get("/evidencias", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/evidencias.html"));
 });
 
-app.get("/reportes", verificarRol("admin", "auditor", "implementador", "capacitador"), (req, res) => {
+app.get("/reportes", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req, res) => {
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/reportes.html"));
 });
 
-app.get("/capacitacion", verificarRol("admin", "auditor", "implementador", "capacitador"), (req,res)=>{
+app.get("/capacitacion", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req,res)=>{
   if(!req.session.usuario){
     return res.redirect("/login");
   }
   res.sendFile(path.join(__dirname, "src/views/capacitacion.html"));
 })
 
-app.get("/configuracion", verificarRol("admin", "auditor", "implementador", "capacitador"), (req,res)=>{
+app.get("/configuracion", verificarRol("usuario","admin", "auditor", "implementador", "capacitador"), (req,res)=>{
   if (!req.session.usuario) {
     return res.redirect("/login");
   }
